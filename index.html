@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+#start{
+padding:18px 35px;
+font-size:25px;
+border:none;
+border-radius:50px;
+background:gold;
+color:#000;
+cursor:pointer;
+box-shadow:0 0 20px gold;
+}
+
+#msg{
+display:none;
+text-align:center;
+color:white;
+}
+
+h1{
+font-size:70px;
+color:gold;
+text-shadow:0 0 20px gold,0 0 40px orange;
+animation:zoom 2s infinite alternate;
+}
+
+p{
+font-size:30px;
+margin-top:20px;
+}
+
+.item{
+position:absolute;
+font-size:30px;
+animation:fall linear infinite;
+}
+
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+@keyframes fall{
+0%{transform:translateY(-100vh);}
+100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<button id="start">🎁 Tap to Celebrate</button>
+
+<div id="msg">
+  <p>💗i love you babee..💗</p>
+<h1>🎉 HAPPY NEW YEAR 2027 🎉</h1>
+<p>✨ May Your Dreams Come True ✨</p>
+<p>One request "sorry"</p>
+</div>
+
+<script>
+const btn=document.getElementById("start");
+const msg=document.getElementById("msg");
+
+btn.onclick=()=>{
+btn.style.display="none";
+msg.style.display="block";
+
+const emoji=["🎉","✨🎆","🎇","💖","🥳"];
+
+setInterval(()=>{
+let e=document.createElement("div");
+e.className="item";
+e.innerHTML=emoji[Math.floor(Math.random()*emoji.length)];
+e.style.left=Math.random()*100+"vw";
+e.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(e);
+
+setTimeout(()=>e.remove(),5000);
+},150);
+}
+</script>
+
+</body>
+</html>
